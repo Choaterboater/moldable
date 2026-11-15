@@ -200,10 +200,37 @@ for (const [name, box, solid, parts] of [
   const hit = await hits({ headStyle: 2, mouth: 1 }, probe(...box), parts);
   if (solid) assert.notEqual(hit, null); else assert.equal(hit, null);
 });
-// The clip is for the standard shell only: a grown shell has neither tabs nor grooves nor bumps.
-test('Otto grown shell has no clip on head or body', async () => {
-  assert.equal(await hits({ grow: 1 }, probe(30, 33.5, -5, 5, 84 + 0, 87.3), [0]), null);
-  assert.notEqual(await hits({ grow: 1 }, probe(32.05, 32.9, -5, 5, 84.2, 84.8), [1]), null);
+// Leg top to body (Nov 14): the 1 mm pad under the body floor leaves 0.5 between them (it was 1.5, which the
+// builder's print showed as the leg standing off the body). Leg top z 51, pad 51.5-52.5, 2 mm floor above it.
+for (const [name, box, solid] of [
+  ['Body pad comes down to 0.5 above the leg top', [29, 30, -5, 5, 51.55, 52.45], true],
+  ['Leg top and body are 0.5 apart (nothing between them)', [-30, -14, -12, 12, 51.05, 51.45], false],
+  ['Leg top is right under the pad', [-30, -14, -12, 12, 50.6, 50.95], true],
+]) test('Otto hip gap: ' + name, async () => {
+  const hit = await hits({}, probe(...box), [1, 2, 3]);
+  if (solid) assert.notEqual(hit, null); else assert.equal(hit, null);
+});
+// The clip is there at every Shell growth (Nov 13: it used to vanish above growth 0). Behind it the thicker body
+// wall is cut back to the standard 2 mm skin with its bump, slit at both ends into a tongue: an open recess up
+// to growth 4, a pocket hidden under the head's wider wall from growth 5.
+for (const grow of [1, 2, 3, 4, 5, 10]) test('Otto clip on a shell grown by ' + grow, async () => {
+  const solid = async (box, parts) => assert.notEqual(await hits({ grow }, probe(...box), parts), null, 'expected plastic in ' + box);
+  const empty = async (box, parts) => assert.equal(await hits({ grow }, probe(...box), parts), null, 'expected air in ' + box);
+  for (const s of [-1, 1]) {
+    const X = (a, b) => s > 0 ? [a, b] : [-b, -a];
+    await solid([...X(33.1, 33.25), -5, 5, 84.3, 84.7], [0]);          // barb on the head
+    await empty([...X(32.05, 33.5), -5, 5, 84.2, 84.8], [1]);          // groove in the body
+    await solid([...X(33.65, 33.75), -5, 5, 84.3, 84.7], [1]);         // skin behind the groove
+    await solid([...X(35.05, 35.15), -5, 5, 84.3, 84.7], [1]);         // bump on the skin
+    const hidden = grow >= 5;
+    await empty([...X(34.1, hidden ? 36.7 : 34 + grow + 0.5), -13.4, -12.9, 57, 90.4], [1]);   // relief behind the skin, 34 deep
+    await empty([...X(34.1, hidden ? 36.7 : 34 + grow + 0.5), 13.4, 13.9, 57, 90.4], [1]);
+    for (const y of [[-14.4, -13.6], [14.1, 14.9]]) await empty([...X(31.9, 34.1), ...y, 56.6, 90.6], [1]);   // slit at each end of the tongue
+    if (grow >= 2) for (const y of [[-17, -14.8], [15.3, 18]]) await solid([...X(34.2, 34 + grow - 0.1), ...y, 70, 88], [1]);   // full wall beyond the slits
+    if (grow >= 2) await solid([...X(34.2, 34 + grow - 0.1), -5, 5, 55, 56.3], [1]);   // wall is whole below the relief
+    if (hidden) await solid([...X(36.9, 34 + grow - 0.1), -5, 5, 70, 88], [1]);   // outer skin hides the pocket
+    if (hidden) assert.ok(31.75 + grow >= 36.8 - 0.1, 'the head wall covers the pocket mouth');
+  }
 });
 // The leg may roll 30 degrees either way on the foot without touching the sole or brackets.
 for (const side of [2, 3]) for (const roll of [-30, 30]) test(`Otto leg ${side} rolls ${roll} degrees clear of its foot`, async () => {

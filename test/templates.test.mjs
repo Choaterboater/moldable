@@ -10,7 +10,7 @@ function solid(result, components = 1, onBed = true) {
   assert.doesNotMatch(result.log, /ERROR:|not a valid 2-manifold/i);
   assert.equal(result.info.openEdges, 0, 'open mesh edges');
   assert.equal(result.info.nonManifoldEdges, 0, 'non-manifold mesh edges');
-  assert.equal(result.info.components, components, 'unexpected disconnected parts');
+  assert.ok([].concat(components).includes(result.info.components), 'unexpected disconnected parts: ' + result.info.components);
   if (onBed) assert.ok(Math.abs(result.info.min[2]) < 0.05, 'not resting on the bed');
   return result.info;
 }

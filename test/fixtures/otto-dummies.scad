@@ -21,7 +21,7 @@ module otto_dummy(part,id) {
       dummy_box([12,4.5,22.5],[0,-50.3,17.25]);
     }
   }
-  if(part==1) {
+  if(part==1) translate([0,0,1]) { // z 0 = underside of the 2 mm floor, 1 above the bed (Nov 14: 1 mm pad under the body)
     for(s=[0,1]) if(id==s) translate([s==0?-22:22,0,0]) { // hip servo, shaft down, hanging on its ears (the user's ASKY MG90S:
       // case 23.2 x 12.2 x 24.2, ears 33.4 x 2.7 with their nearer face 3.17 below the flat top, boss 4.33, spline 4).
       // The flat top is drawn anywhere from the floor to 1.2 above it.

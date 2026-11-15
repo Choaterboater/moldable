@@ -1636,6 +1636,16 @@ class Component extends DCLogic {
     reader.readAsDataURL(f);
   }
 
+  // Download name: the title, and for Otto also the part and the Shell growth, so head, body, legs and feet
+  // exported one after another do not all land on the same file name.
+  _fileBase(fallback) {
+    const s = this.state; let base = (s.title || fallback).replace(/\s+/g, '_');
+    if (s.model === 'otto' && !s.freeform && !s.meshMode) {
+      const p = s.modelParams.otto || {}; const part = Number(p.part == null ? 7 : p.part); const g = Number(p.grow) || 0;
+      base += '_' + (['head','body','leg-left','leg-right','foot-left','foot-right','plate','assembled','back-cover'][part] || 'part') + (g ? '_grow' + g : '');
+    }
+    return base;
+  }
   _isOttoAssembled() { const s = this.state; return s.model === 'otto' && !s.freeform && !s.meshMode && Number((s.modelParams.otto || {}).part) === 7; }
   showToast(msg) { this.setState({ toast: msg }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: '' }), 2400); }
 
@@ -1665,7 +1675,7 @@ class Component extends DCLogic {
     const blob = new Blob([stl], { type: 'model/stl' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = (this.state.title || 'model').replace(/\s+/g, '_') + '.stl';
+    a.href = url; a.download = this._fileBase('model') + '.stl';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
     const tris = new DataView(stl.buffer, stl.byteOffset, stl.byteLength).getUint32(80, true);
@@ -1676,6 +1686,7 @@ class Component extends DCLogic {
   // (magic-comment sliders). Upload this .scad to MakerWorld for a "Customize" button.
   async downloadSCAD() {
     const { model, freeform, modelParams, title } = this.state;
+    const fileBase = this._fileBase('model');   // taken now: the selection may change while the files load
     let src = this.state.codeText;
     if (!src) { this.showToast('Model not ready yet'); return; }
     if (!freeform) {
@@ -1697,7 +1708,7 @@ class Component extends DCLogic {
     const blob = new Blob([src], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = (title || 'model').replace(/\s+/g, '_') + '.scad';
+    a.href = url; a.download = fileBase + '.scad';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
     this.showToast('Downloaded ' + a.download + ' · upload to MakerWorld to make it customizable');

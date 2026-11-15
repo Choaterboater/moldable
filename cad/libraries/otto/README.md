@@ -85,3 +85,6 @@ an 80-byte credit/license header; keep this README and source with redistributio
 - Head-to-body clip copied from V13 (Nov 12): a tab with a 1.3 mm barb below each head side wall, a groove 6 mm
   under the body rim with a bump outside it, and two seats under the front of the head. It replaces the 0.45 mm
   ridge. A head or body printed before this does not clip to the new counterpart.
+- Shell growth (Nov 13): the clip is kept at every growth (behind it the body's thicker wall is cut back to a
+  slit tongue of standard thickness: a pocket hidden under the head from growth 5, a visible recess at growth 1 to 4); the body now grows sideways
+  only, like the head, instead of sticking out in front of the face; OLED side guides 12 long with a 0.6 catch.

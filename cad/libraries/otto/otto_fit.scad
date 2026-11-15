@@ -30,8 +30,12 @@ otto_ankle_seat = 8.5;
 otto_ankle_ledge = 17; // block top (the case's far end rests on it) below the ankle axis: a seat, so no clearance (V13: 17.0)
 otto_ankle_pad = [2,10.5]; // V13's step behind the front wall, from the block up: [thickness, top below the ankle axis]
 // Joints, as on V13. The hip horn lies INSIDE the leg under the plate, so the leg hangs on it; the body rests
-// on the leg top by the servo's boss, which ends 1.3 under the floor (1.5 here: the leg hangs 0.2 lower on its horn).
-otto_hip_gap = 1.5; // body floor underside to the leg top
+// on the leg top by the servo's boss, which ends 1.3 under the 2 mm floor (V13: 1.0), so the leg hung 1.5 below
+// the body. Nov 14: the builder's print showed that gap and read it as the servo pushing the leg off the body. The
+// floor is now 1 mm thicker underneath (otto_floor_pad); the servo, the posts and everything inside stay where they
+// were, so only the gap changes: 0.5 between the leg top and the body, enough for the leg to turn freely.
+otto_floor_pad = 1; // extra floor under the body, below the 2 mm floor the servos stand on
+otto_hip_gap = 0.5; // body underside (bottom of the pad) to the leg top
 otto_ankle_gap = 4; // leg bottom above the sole (V13: 4): a square leg bottom rolls freely (corner radius 13.9 < 15)
 otto_ankle_front_gap = 0.5; // leg face to each bracket (V13: 0.4)
 otto_ankle_rear_gap = 0.4; // leg's rear face to the rear bracket (V13: 0.4); the leg's rear face meets the bracket first; the knob's tip then still has 0.1 to the dimple's floor
@@ -96,6 +100,16 @@ otto_oled_visible = [21.74,10.86];
 otto_oled_glass = 1.5; // glass in front of the PCB (provisional)
 otto_oled_offset = 2.1; // active area sits this far toward the pin header from the PCB centre
 // Edge mounts (no screw holes: hole positions vary between makers).
+// Clip on thicker shells (Nov 13): the barb needs 1.3 of give. On the standard shell most of it comes from the
+// head's 2 mm side wall and the rest from the body's; on a grown shell both walls are thicker and give nothing
+// (review: a body wall merely cut back to a 2 mm panel still needed 2 to 5 times the push). So behind the clip the
+// body wall is cut back to the standard 2 mm skin with its bump, and that skin is slit at both ends of the bump,
+// which makes it a tongue held only at its foot, 34 tall: its foot is 2 above the floor (review, plate model: 6.5
+// to 8 N/mm and 0.5 % strain for the full 1.3, the standard shell's 6.5 to 10.7 N/mm; a 26 tall tongue was twice
+// as stiff with 0.7 to 1.0 % across the layer lines, too much for repeated use). [gap between the bump's end and each slit, slit width, depth below the
+// rim, how much of the cut's mouth may show beside the head before it has to become an open recess].
+otto_clip_relief = [0.8,1,34,0.1];
+otto_oled_snap = [12,0.6]; // OLED side guides: [length along the board edge, snap overlap past the PCB edge]. Nov 13: the builder's screen did not clip in behind the first ones (8 long, 0.3 overlap)
 otto_guide = [1.6,8,0.3]; // [wall thickness, length along the board edge, snap overlap past the PCB edge]
 // Power: 4x AA NiMH (4.8 V) straight to the shield's 5 V rail, like official Otto.
 // Two-layer 4xAA holder, LAMPVPATH ASIN B01CVJC8I4, listed 56 x 30 x 28 (UNMEASURED).

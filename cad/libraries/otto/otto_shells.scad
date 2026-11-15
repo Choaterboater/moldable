@@ -60,7 +60,7 @@ module head_part(style=1,r=4,grow=0,ear=0,ant=0,hat=0,mouth=0,c=0.25) {
         translate([0,0,otto_wall]) linear_extrude(head_depth()) head_cavity_outline(style,r,mouth);
       }
       ears(ear,otto_head[0]/2+grow,grow); antenna(ant,grow); hats(hat,grow);
-      if(grow==0) head_snap();   // clip tabs below the insert band click into the body's side walls (thicker shells are 3.4x stiffer or more: plain slip fit)
+      head_snap();   // clip tabs below the insert band click into the body's side walls (the band is not grown, so they are the same at every growth)
     }
     // Behind the insert band the head rests on the body's rear rim instead.
     translate([-100,-head_h(mouth)-1,otto_head_band]) cube([200,otto_head_insert+1,100]);
@@ -103,18 +103,32 @@ module head_cover_part(style=1,r=4,grow=0,mouth=0,c=0.25) {
   }
 }
 // Body: open-top box with chamfered vertical edges; hip servos stand on the floor.
+// Prints with the pad on the bed; local z = otto_floor_pad is the underside of the 2 mm floor the servos stand on.
+// The pad copies the floor's cross-section, so every hole through the floor goes through it too.
 module body_part(grow=0,c=0.25) {
-  w=otto_body[0]+2*grow; d=otto_body[1]+2*grow; ch=otto_body_chamfer;
+  translate([0,0,otto_floor_pad]) body_shell(grow,c);
+  // (0.05 narrower holes: the section's round holes are faceted a hair wider than the floor's, which left slivers
+  // of floor overhanging them.) Under the switch the pad is cut away: its flange bears on the 2 mm floor as before.
+  if(otto_floor_pad>0) difference() {
+    linear_extrude(otto_floor_pad+0.01) intersection() { offset(delta=0.05) projection(cut=true) translate([0,0,-otto_wall/2]) body_shell(grow,c); body_outline(grow); }
+    translate([otto_switch_pos[0],otto_switch_pos[1],-1]) fit_box([otto_switch_flange[0],otto_switch_flange[1],otto_floor_pad+1.01],c);
+  }
+}
+// Growth widens the body only: the head cannot grow front to back (its face plate carries the eyes, its rear is
+// the cover), so a body that also grew in depth stuck out up to 12 mm in front of the face (audit, Nov 13).
+module body_outline(grow=0) { ch=otto_body_chamfer; offset(delta=ch,chamfer=true) square([otto_body[0]+2*grow-2*ch,otto_body[1]-2*ch],center=true); }
+module body_shell(grow=0,c=0.25) {
   union() {
   difference() {
     union() {
       difference() {
-        linear_extrude(otto_body[2]) offset(delta=ch,chamfer=true) square([w-2*ch,d-2*ch],center=true);
+        linear_extrude(otto_body[2]) body_outline(grow);
         translate([0,0,otto_wall]) linear_extrude(otto_body[2]) square(otto_body_inner,center=true);
+        clip_relief(grow);   // thicker walls: the skin behind the clip becomes a slit tongue, so the clip can still give
       }
-      hip_posts(); battery_stops(c); buzzer_ring(c); if(grow==0) clip_bumps(); head_seats();
+      hip_posts(); battery_stops(c); buzzer_ring(c); clip_bumps(); head_seats();
     }
-    body_cavities(c,grow==0);   // the clip exists only on the standard shell
+    body_cavities(c,true);
     buzzer_seat(c);
   }
   buzzer_ribs(c);
@@ -166,15 +180,15 @@ module otto_single(part=0,headStyle=1,corner=4,grow=0,ear=0,ant=0,hat=0,mouth=0,
 // feet on the ground, legs pivot between the foot brackets, leg tops against the hip
 // servos' bosses, head dropped otto_head_insert into the body, cover flush at the rear.
 function leg_bottom_z() = otto_sole+otto_ankle_gap;
-function body_z() = leg_bottom_z()+otto_leg[2]+otto_hip_gap;
+function body_z() = leg_bottom_z()+otto_leg[2]+otto_hip_gap+otto_floor_pad;   // underside of the 2 mm floor (the pad is below it)
 module otto_placed(part=0,headStyle=1,corner=4,grow=0,ear=0,ant=0,hat=0,mouth=0,feet=0,clearance=0.25) {
   head_bottom=body_z()+otto_body[2]-otto_head_insert; top=head_bottom+head_h(mouth); d=otto_head[2];
   face=-otto_head_band/2;   // face plane; the extra head depth goes to the rear
-  if(part==2 || part==3) translate([otto_hip_x[part-2],otto_hip_y,body_z()-otto_hip_gap]) rotate([0,180,0])
+  if(part==2 || part==3) translate([otto_hip_x[part-2],otto_hip_y,body_z()-otto_floor_pad-otto_hip_gap]) rotate([0,180,0])
     otto_single(part,headStyle,corner,grow,ear,ant,hat,mouth,feet,clearance);
   if(part==4 || part==5) translate([otto_hip_x[part-4],otto_hip_y,0])
     otto_single(part,headStyle,corner,grow,ear,ant,hat,mouth,feet,clearance);
-  if(part==1) translate([0,0,body_z()]) otto_single(1,headStyle,corner,grow,ear,ant,hat,mouth,feet,clearance);
+  if(part==1) translate([0,0,body_z()-otto_floor_pad]) otto_single(1,headStyle,corner,grow,ear,ant,hat,mouth,feet,clearance);
   // Head: face plate (local z=0) to the front, local y=0 at the head top.
   if(part==0) multmatrix([[-1,0,0,0],[0,0,1,face],[0,1,0,top],[0,0,0,1]])
     otto_single(0,headStyle,corner,grow,ear,ant,hat,mouth,feet,clearance);
@@ -192,7 +206,7 @@ module otto_assembled(headStyle=1,corner=4,grow=0,ear=0,ant=0,hat=0,mouth=0,feet
 //    shaft down.
 module otto_fit_cut(kind=0,c=0.25) {
   if(kind==0) translate([0,0,otto_leg[0]/2]) rotate([0,-90,0]) intersection() { leg_part(0,c); translate([-50,-otto_leg[1]/2,-1]) cube([50,otto_leg[1],100]); }   // without the pivot knob: it would overhang with the piece on its side
-  if(kind==1) translate([-otto_hip_x[1],0,0]) intersection() { body_part(0,c); translate([otto_hip_x[1]-9,otto_hip_y+otto_floor_cable[1],0]) cube([18,hip_case_y()+19-otto_hip_y-otto_floor_cable[1],otto_wall+otto_hip_post+0.8]); }   // starts behind the cable window
+  if(kind==1) translate([-otto_hip_x[1],0,0]) intersection() { body_part(0,c); translate([otto_hip_x[1]-9,otto_hip_y+otto_floor_cable[1],0]) cube([18,hip_case_y()+19-otto_hip_y-otto_floor_cable[1],otto_floor_pad+otto_wall+otto_hip_post+0.8]); }   // starts behind the cable window
 }
 module otto_part(part=0,headStyle=1,corner=4,grow=0,ear=0,ant=0,hat=0,mouth=0,feet=0,clearance=0.25) {
   // Print plate: head + cover + body in a row, legs and feet below.

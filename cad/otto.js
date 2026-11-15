@@ -3,7 +3,7 @@ export const OTTO_MODEL = { label: 'Otto Robot', cat: 'Robots', tags: ['otto', '
   { key: 'part', label: 'Part (0 Head · 1 Body · 2 Leg L · 3 Leg R · 4 Foot L · 5 Foot R · 6 Whole plate · 7 Assembled view · 8 Back cover)', min: 0, max: 8, step: 1, def: 7, unit: '' },
   { key: 'headStyle', label: 'Head (0 Cube · 1 Rounded · 2 Bevel · 3 Dome)', min: 0, max: 3, step: 1, def: 1, unit: '' },
   { key: 'corner', label: 'Corner radius', min: 0, max: 12, step: 1, def: 4, unit: 'mm' },
-  { key: 'grow', label: 'Shell growth', min: 0, max: 10, step: 1, def: 0, unit: 'mm' },
+  { key: 'grow', label: 'Shell growth (wider head and body, taller head; walls get thicker)', min: 0, max: 10, step: 1, def: 0, unit: 'mm' },
   { key: 'ears', label: 'Ears (0 None · 1 Round · 2 Cat · 3 Bear)', min: 0, max: 3, step: 1, def: 0, unit: '' },
   { key: 'antenna', label: 'Antenna height', min: 0, max: 30, step: 1, def: 0, unit: 'mm' },
   { key: 'hat', label: 'Hat (0 None · 1 Cap · 2 Top hat · 3 Helmet)', min: 0, max: 3, step: 1, def: 0, unit: '' },

@@ -255,9 +255,38 @@ electronics and the V13-size legs and joints need 7 mm more, so 149.5) but are p
   - UNVERIFIED on hardware: nothing above has been printed. Boss diameter and the ear's height on the case are
     still unmeasured.
   - Body floor: a 9 × 3.7 slot behind each hip servo (Y 27) passes the ankle servo's plug.
-  - The head-to-body clip exists only for Shell growth 0 (head tabs, body grooves and bumps together); at growth 1
-    the walls are 3 mm and the click would need about 3.4 times the force, so grown shells keep the plain slip
-    fit (the corner seats stay). The cover screws work at every growth (a 5.5 mm well lets the screw head reach the standard wall).
+  - Leg top to body (Nov 14). The builder's print showed the leg standing off the body, "not flush because the
+    motor is pushing on it". That was the design: the servo's boss ends 1.3 under the 2 mm floor (V13: 1.0, its ear
+    posts stand 4.5 above the floor, ours 4.2) and the leg hangs on the horn, so the leg top was 1.5 below the body.
+    Now the body has a 1 mm pad under its floor (otto_floor_pad), a copy of the floor's cross-section with every
+    hole through it: the servo, its posts and everything inside stay where they were, and the gap is 0.5. The
+    pad is cut away under the switch flange (15 × 10.5), so the flange still bears on the 2 mm floor and the
+    rocker's clips still see a 2 mm panel; the floor overhangs that recess by about 1 mm, 1 mm above the bed (the
+    one overhang allowed on the body). The body is 39 tall in print, 1 mm more. UNVERIFIED on a print; if the gap
+    is still more than about 1 mm, the servo's boss is longer than the seller's drawing (4.33): measure from the
+    ear's underside to the end of the boss.
+  - Shell growth and the clip (Nov 13). The clip used to be left out at any growth above 0 (a 3 mm wall is 3.4
+    times stiffer), which left a grown, heavier head held by nothing: the builder saw it as growth "removing"
+    parts. Now the clip is there at every growth: the head's tabs hang from the insert band, which never grows,
+    and behind the clip the body's thicker side wall is cut back to the standard 2 mm skin with its bump, 34 mm
+    down from the rim (to 2 above the floor), and that skin is slit at both ends of the bump (two 1 mm slits), so it is a tongue
+    held only at its foot. Why a tongue: on the standard shell most of the barb's 1.3 mm is given by the head's
+    2 mm side wall, and a grown head's wall gives nothing, so the body has to give it all; a skin left joined at
+    its ends needed 2 to 5 times the standard push (review, plate model), the tongue about the same as standard
+    (6.5 to 8 N/mm against 6.5 to 10.7, 0.5 % strain; a first, 26 tall tongue was twice as stiff). From growth 5 the cut is a 2.8 mm pocket inside the wall, covered at the rim
+    by the head's wider wall; at growth 1 to 4 the head does not reach over it, so it is an open recess in the
+    body's side (29.5 wide, 34 tall, as deep as the growth), and the two slits are open into the body.
+    UNVERIFIED on a print. The cover screws work at every growth (a 5.5 mm well lets the screw head reach the
+    standard wall; from growth 5 or so it needs a slim screwdriver, not a 1/4 inch bit).
+  - What growth does, measured in an audit of every feature at growth 0, 1, 2, 3, 5 and 10 (Nov 13): head and
+    back cover get wider by the growth on each side and taller by the growth at the top; the body gets wider by
+    the growth on each side. Nothing grows front to back: the face plate carries the eyes and the screen, and the
+    rear is the cover. (Until Nov 13 the body also grew in depth and stuck out up to 12 mm in front of the face.)
+    All hardware positions, the face openings and the cavity stay; walls and the head's top get thicker, so the
+    USB-C socket ends up 3.25 mm plus the growth below the top of its 14.5 x 8.5 slot (13.25 at growth 10: the
+    cable's boot has to fit that slot). Solid volume of head / body: 31 / 27 cm3 at growth 0, 68 / 37 at growth
+    3, 165 / 73 at growth 10; what is printed depends on infill. Hats keep their size (a cap looks small on a
+    much wider head). The whole plate is wider than a 256 mm bed from growth 8.
   - Independent review (Nov 10) found and fixed: horn pocket 1 mm too shallow for a horn with a closed end, the
     pivot screw reaching the servo case, the ear-screw access hole (Ø4) smaller than the screw head (now the lead window),
     and pockets too narrow at the cut end of a trimmed horn.
@@ -284,7 +313,9 @@ electronics and the V13-size legs and joints need 7 mm more, so 149.5) but are p
     OLED plugs below). Held like official Otto, by the eyes pressed into snug holes; four 3 × 3 corner
     pads carry the PCB and two solid 2 × 8 side guides (no snap) keep it square. Snap arms 8.7 mm tall
     broke on a test print (Nov 9), so they were dropped.
-  - OLED: glass on the face plate, side guides with the same snap ridges, and two 5 × 1.6 stops under
+  - OLED: glass on the face plate, side guides 12 long whose snap ridges reach 0.6 past the board's edges (Nov 13: the
+    builder's screen did not clip in behind the first ones, 8 long and 0.3 past the edge, which held by as little
+    as 0.05 with the board pushed to one side; now 0.35 at worst), and two 5 × 1.6 stops under
     the bottom corners (clear of the header). The eye cans sit 1 mm above its top edge.
   - The OLED PCB centre sits 2.1 above the window so the upside-down active area stays centred in it.
   - The "Face mounts" fit test is a strip of the face with both mounts, for checking the real boards.
@@ -293,7 +324,7 @@ electronics and the V13-size legs and joints need 7 mm more, so 149.5) but are p
 - Every purchased-hardware number above is a reference value. Re-check with calipers when the parts arrive.
 - No claim of V9 or V13 part interchangeability.
 
-Shell growth changes XY exterior only. Rounded, bevel and dome styles shape the head's top corners
+Shell growth makes the head, back cover and body wider and the head taller (see "What growth does" above); it changes nothing inside. Rounded, bevel and dome styles shape the head's top corners
 outside the fixed core; the dome is a fixed 13 mm (11 mm cavity corner) and bevel corners stop at 8 mm, so the sensor board and the raised shield's corners stay enclosed.
 Accessories are flat-backed extensions printed on the bed, not floating hats.
 The fixed cavity subtraction is applied after accessories are added.

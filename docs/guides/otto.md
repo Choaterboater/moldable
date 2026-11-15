@@ -25,7 +25,7 @@ links are recorded in the fit record without assuming their contents.
 ## Exterior settings
 
 Head: cube, rounded, bevel or dome. Corners: 0–12 mm. Shell growth:
-0–10 mm per side. Ears: none, round, cat or bear. Antenna: 0–30 mm. Hats: none,
+0–10 mm (head and body wider by that much on each side, head taller by that much; nothing grows front to back, and walls get thicker). Ears: none, round, cat or bear. Antenna: 0–30 mm. Hats: none,
 cap, top hat or helmet. Mouth: classic nose hole (default), OLED window, or grille. Every mouth uses the same 62 mm tall head: the electronics need that room. Feet: classic, boot or
 wide stable. These do not change component positions. Core interfaces are not sliders.
 
@@ -38,7 +38,7 @@ sample pockets/openings, sometimes called **coupons**, not the printer's corners
 1. Servo pocket: insert the actual MG90S by hand; it should be snug without force.
 2. Face mounts: a strip of the face with both eye holes and the screen window. Press the
    HC-SR04 in from behind: the eyes should press in snugly (not forced) and poke out about
-   5 mm. Then snap the OLED in, glass against the window, bottom edge on the two stops.
+   5 mm. Then snap the OLED in, glass against the window, bottom edge on the two stops: hook one side edge under its guide first, then press the other side down.
 3. Type-C opening: check the actual cable boot, then verify insertion with the Nano
    in the shield on the back cover. The cable now enters through the **top of the
    head**. The opening sample alone cannot verify port position.
@@ -86,7 +86,7 @@ All of this is coded from reference sizes, not measured parts. See the fit recor
   two side clips until its edges snap past them. It rests on the peg shoulders and two edge
   ledges, so the metal pin tails on the back stay clear of the plastic. No screws. The
   Nano's USB-C points up and the cable plugs in through a slot in the head top. The
-  shield's bottom edge reaches about 4.5 mm into the body, 2.5 mm above the batteries.
+  shield's bottom edge reaches about 2 mm into the body, about 6 mm above the battery holder.
 - **HC-SR04:** press it in from behind, eyes into the eye holes, until it rests on the four
   corner pads between the two short side guides. The snug eye holes hold it, like official
   Otto; add a dot of hot glue on a guide if you want it permanent. The eyes stick out about
@@ -101,7 +101,7 @@ All of this is coded from reference sizes, not measured parts. See the fit recor
 - **Buzzer:** press it sound-side down into the ring on the body floor, front left; four
   small ribs grip it. It sounds through a floor hole.
 - **Batteries:** the 4×AA holder sits flat between the hip servos, leads toward the back;
-  two posts behind it stop it sliding. The shield's lower edge sits about 2.5 mm above it. Add a
+  two posts behind it stop it sliding. The shield's lower edge sits about 6 mm above it. Add a
   hook-and-loop dot underneath if it rattles. To change batteries, pull the head straight up: it unclips from the body (two clicks, one each side).
 - **Power wiring:** holder red → rocker switch → shield **5 V**; holder black → shield **GND**
   (two solder joints at the switch; the switch snaps into the floor hole at the front right).
@@ -123,7 +123,10 @@ All of this is coded from reference sizes, not measured parts. See the fit recor
   the foot, a head no wider than 4.4 mm in the leg top) through the slot in the leg's top
   plate and through the slot in the foot's front bracket into a hole of the horn's arm.
   These are extra screws, not from the servo bags.
-- **Hip servos:** screwed to the floor posts through their ears.
+- **Hip servos:** screwed to the floor posts through their ears. Put both ear screws in
+  before anything else goes into the body, straight down with a long, thin Phillips
+  screwdriver (about 3 mm shaft, 75 mm or longer). The leg top then sits 0.5 mm under
+  the body.
 - **Order:** screw the shield to the cover; plug the sensor, OLED, buzzer, servo and
   battery leads into it; slide the cover into the head; then push the head straight down into the body until both sides click. To open it again, pull the head straight up
   out of the body first: the shield's lower edge sits behind the body's rear wall.

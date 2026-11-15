@@ -88,7 +88,7 @@ module hcsr04_mount(clearance=0.25) {
 function oled_pcb_y() = otto_oled_pos[1]+otto_oled_offset;
 module oled_mount(clearance=0.25) {
   w=otto_oled[0]/2; h=otto_oled[1]/2; y=oled_pcb_y(); back=otto_wall+otto_oled_glass+otto_pcb; g=otto_guide;
-  edge_guide(w,y-g[1]/2,y+g[1]/2,back,clearance);
+  edge_guide(w,y-otto_oled_snap[0]/2,y+otto_oled_snap[0]/2,back,clearance,otto_oled_snap[1]);
   for(sx=[-1,1]) translate([sx*(w-2.5),y-h-clearance-g[0]/2,otto_wall-0.01]) fit_box([5,g[0],back-otto_wall+1]);
 }
 // Visible-area window only: the glass rests flat on the inside of the face plate.
@@ -211,6 +211,19 @@ module clip_groove() {
 module clip_bumps(out=0) {
   xo=otto_body[0]/2+out; zc=otto_body[2]-clip_drop(); p=otto_clip_bump; hm=otto_clip_barb[0]/2+0.2; y=clip_y();
   for(m=[0,1]) mirror([m,0,0]) translate([0,y[1]+p,zc]) rotate([90,0,0]) linear_extrude(y[1]-y[0]+2*p) polygon([[xo-0.01,-hm-p*1.045],[xo+p,-hm],[xo+p,hm],[xo-0.01,hm+p*1.045]]);
+}
+// Relief behind the clip for a body whose wall is thicker than standard by `out` (see otto_clip_relief): the wall is
+// cut back to the standard skin between two slits, which turns the skin into a tongue that springs out for the
+// barb. Room behind the skin: bump + barb travel. Where the head's wider wall covers the cut at the rim, it is a
+// pocket hidden inside the wall; otherwise an open recess in the body's side.
+function clip_relief_y() = [clip_y()[0]-otto_clip_bump-otto_clip_relief[0]-otto_clip_relief[1],clip_y()[1]+otto_clip_bump+otto_clip_relief[0]+otto_clip_relief[1]];
+module clip_relief(out=0) {
+  r=otto_clip_relief; x=otto_body[0]/2; t=otto_clip_bump+otto_latch+otto_clip_air; y=clip_relief_y(); z=otto_body[2]-r[2];
+  hidden=out>=t+(otto_body[0]-otto_head[0])/2-r[3];   // the head's wall reaches past the pocket's mouth
+  if(out>0) for(m=[0,1]) mirror([m,0,0]) {
+    translate([x,y[0],z]) cube([hidden?t:out+1,y[1]-y[0],r[2]+1]);
+    for(s=[y[0],y[1]-r[1]]) translate([otto_body_inner[0]/2-1,s,z]) cube([otto_wall+1.01,r[1],r[2]+1]);   // slits through the skin
+  }
 }
 // Seats in the body's two front corners, level with the bottom of the head's band: the front of the head
 // stands on them (the rear already rests on the body's rear rim). V13 has such gussets in all four corners.
