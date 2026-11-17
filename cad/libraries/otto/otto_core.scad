@@ -166,7 +166,8 @@ module body_cavities(clearance=0.25,clip=true) {
     // just above the floor left an overhang on it.
     hull() for(dy=[0,otto_servo_shaft]) translate([x,otto_hip_y+dy,-1]) cylinder(d=otto_servo_boss+0.2+2*clearance,h=otto_wall+otto_hip_post+2,$fn=40);
     // Ear screw pilots run through the post AND the floor, so a stock 8 mm screw never bottoms out.
-    for(dy=[-otto_servo_ear_hole,otto_servo_ear_hole]) translate([x,hip_case_y()+dy,-1]) cylinder(d=1.8,h=otto_wall+otto_hip_post+2,$fn=16);
+    // 1.9 as on V13 (was 1.8, Nov 16: a hip ear screw snapped going in). $fn 24 so the flats are not undersize.
+    for(dy=[-otto_servo_ear_hole,otto_servo_ear_hole]) translate([x,hip_case_y()+dy,-1]) cylinder(d=1.9,h=otto_wall+otto_hip_post+2,$fn=24);
     // Room for the servo case between the two ear posts: the measured 23.16 case left only 0.17 per end,
     // and the posts did not follow the clearance setting.
     translate([x,hip_case_y(),otto_wall+clearance]) fit_box([otto_servo[1],otto_servo[0],otto_hip_post+1],clearance);

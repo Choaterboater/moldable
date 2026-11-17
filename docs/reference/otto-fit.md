@@ -165,6 +165,7 @@ electronics and the V13-size legs and joints need 7 mm more, so 149.5) but are p
     that line; Ø5 hemisphere pivot on the rear wall. V13 foot: brackets 5.6 / 5.8 thick, 0.4 from the leg, 4 mm
     deep teardrop horn pocket ending 18.4 below the axis, axis 19 above the ground, leg bottom 4 above the sole.
     V13 body: Ø12 boss hole, ear posts 8.5 and 19.5 from the shaft (ours already matched).
+    Ear pilots (Nov 16): Ø1.9 like V13 (they were Ø1.8, and a hip ear screw snapped going in). The posts are Ø4.5 (V13: Ø4.6).
   - Ours keeps all of those dimensions and the servo's position, so the 3.5 mm behind the servo for the cable is
     the same. Differences, each on purpose: the horn pockets take the horn UNCUT (17.9 from the centre per the
     listing drawing the builder says matches, AliExpress 1005008315780030; V13 leaves 17.5 in the leg and 18.4 in
